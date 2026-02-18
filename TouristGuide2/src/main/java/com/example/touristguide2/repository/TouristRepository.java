@@ -1,0 +1,59 @@
+package com.example.touristguide2.repository;
+
+import com.example.touristguide2.model.TouristAttraction;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+@Repository
+public class TouristRepository {
+
+    private final ArrayList<TouristAttraction> touristAttractions = new ArrayList<>();
+
+    private final List<String> cities = List.of("Copenhagen", "Aarhus", "Odense");
+
+    private final List<String> allTags = List.of("Family", "Nature", "Museum", "Fun");
+
+    public TouristRepository() {
+        addTouristAttraction();
+    }
+
+    public void addTouristAttraction() {
+        touristAttractions.add(new TouristAttraction("Havnebadet Islands Brygge", "Havnebadet Islands Brygge er et friluftsbad midt i København, der tiltrækker børnefamilier, motionssvømmere og strandløver fra hele byen.","Copenhagen",
+                List.of("Family", "Fun"));
+        touristAttractions.add(new TouristAttraction("Kalvebod Fælled", "Vestamager byder i dag på store åbne vidder hvor sol, lys og fugtig salt jord er livsvigtigt for de dyr og planter, som lever på strandengen.","Copenhagen",
+                List.of("Family", "Nature")));
+        touristAttractions.add(new TouristAttraction("CopenHill", "Københavns futuristiske skibakke på toppen af det nye forbrændingsanlæg på Amager","Copenhagen",
+                List.of("Family", "Nature")));
+        touristAttractions.add(new TouristAttraction("Amager Strandpark", "Københavns største, moderne strandanlæg med over 1 million årlige gæster. Området omfatter en 4,6 km lang hvid sandstrand og en kunstig ø med lagune", "Copenhagen",
+                List.of("Family", "Nature")));
+
+    }
+
+
+    public List<TouristAttraction> getTouristAttractions() {
+        return touristAttractions;
+    }
+    
+    public TouristAttraction getByName(String name) {
+        return touristAttractions.stream().filter(a->a.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
+
+
+    public TouristAttraction add(TouristAttraction attraction) {
+        touristAttractions.add(attraction);
+        return attraction;
+    }
+
+
+    public boolean removeByName(String name) {
+        touristAttractions.removeIf(attraction ->
+                attraction.getName().equalsIgnoreCase(name)
+        );
+        return true;
+    }
+
+}
